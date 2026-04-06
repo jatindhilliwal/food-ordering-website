@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BistroFlow | Premium Food Ordering</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="main-nav">
+        <div class="nav-container">
+            <a href="#" class="logo">Bistro<span>Flow</span></a>
+            <ul class="nav-menu">
+                <li><a href="#" class="active">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#how-it-works">How it Works</a></li>
+                <li class="dropdown">
+                    <a href="javascript:void(0)" class="dropbtn">More ▾</a>
+                    <div class="dropdown-content">
+                        <a href="#chefs">Our Chefs</a>
+                        <a href="#track-order">Track Order</a>
+                        <a href="#contact">Contact Us</a>
+                        <a href="#help-center">Help Center</a>
+                        <a href="#privacy-policy">privacy-policy</a>
+                        <a href="#help-center">Help Center</a>                        
+                    </div>
+                </li>
+            </ul>
+            <div class="nav-actions">
+                <div class="search-box">
+                    <input type="text" placeholder="Search...">
+                </div>
+                <div class="cart-btn" onclick="toggleCart()">
+                    🛒 <span id="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-container">
+            <div class="hero-text">
+                <span class="badge">Hot & Fresh</span>
+                <h1>Flavor delivered <br>in <span>seconds.</span></h1>
+                <p>Your favorite meals from local hotspots, arriving hot and fresh before you can say "hungry."</p>
+                <div class="hero-btns">
+                    <a href="#menu" class="btn-primary">Order Now</a>
+                    <a href="#" class="btn-secondary">View Deals</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="main-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=600" alt="Food">
+                    <div class="floating-card c-1">⭐ 4.9 (2k+ Reviews)</div>
+                    <div class="floating-card c-2">🔥 50% Off First Order</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="menu" class="menu-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Explore Our Menu</h2>
+                <p>Hand-picked dishes for every craving</p>
+            </div>
+            
+            <div class="menu-grid">
+                <div class="food-card">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400" alt="Burger">
+                    <div class="card-content">
+                        <h3>Classic Angus</h3>
+                        <p>Beef, cheddar, and brioche.</p>
+                        <div class="card-footer">
+                            <span class="price">$12.99</span>
+                            <button onclick="addToCart('Classic Angus', 12.99)">+</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="food-card"><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400" alt="Pizza"><div class="card-content"><h3>Margherita</h3><p>Fresh basil & mozzarella.</p><div class="card-footer"><span class="price">$14.00</span><button>+</button></div></div></div>
+                <div class="food-card"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400" alt="Pizza"><div class="card-content"><h3>Pepperoni</h3><p>Double pepperoni zest.</p><div class="card-footer"><span class="price">$16.00</span><button>+</button></div></div></div>
+                <div class="food-card"><img src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=400" alt="Burger"><div class="card-content"><h3>Zinger Pro</h3><p>Spicy chicken fillet.</p><div class="card-footer"><span class="price">$11.00</span><button>+</button></div></div></div>
+                <div class="food-card"><img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=400" alt="Cake"><div class="card-content"><h3>Velvet Cake</h3><p>Cream cheese frosting.</p><div class="card-footer"><span class="price">$5.50</span><button>+</button></div></div></div>
+                <div class="food-card"><img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=400" alt="Donut"><div class="card-content"><h3>Glazed Donut</h3><p>Sweet sugar dip.</p><div class="card-footer"><span class="price">$3.50</span><button>+</button></div></div></div>
+                <div class="food-card"><img src="https://images.unsplash.com/photo-1473093226795-af9932fe5856?w=400" alt="Pasta"><div class="card-content"><h3>Pesto Pasta</h3><p>Fresh basil & pine nuts.</p><div class="card-footer"><span class="price">$13.50</span><button>+</button></div></div></div>
+                <div class="food-card"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400" alt="Salad"><div class="card-content"><h3>Quinoa Bowl</h3><p>Healthy greens & feta.</p><div class="card-footer"><span class="price">$10.00</span><button>+</button></div></div></div>
+                <div class="food-card"><img src="https://images.unsplash.com/photo-1512152272829-e3139592d56f?w=400" alt="Taco"><div class="card-content"><h3>Street Tacos</h3><p>Corn tortilla & steak.</p><div class="card-footer"><span class="price">$9.50</span><button>+</button></div></div></div>
+                <div class="food-card"><img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=400" alt="Sushi"><div class="card-content"><h3>Salmon Roll</h3><p>Fresh grade-A salmon.</p><div class="card-footer"><span class="price">$18.00</span><button>+</button></div></div></div>
+                <div class="food-card"><img src="https://images.unsplash.com/photo-1567620905732-2d1ec7bb7445?w=400" alt="Pancakes"><div class="card-content"><h3>Honey Stack</h3><p>Butter & wild honey.</p><div class="card-footer"><span class="price">$8.50</span><button>+</button></div></div></div>
+                <div class="food-card"><img src="https://images.unsplash.com/photo-1551404671-6a4c06b14f3a?w=400" alt="Ice Cream"><div class="card-content"><h3>Berry Sundae</h3><p>Mixed berry swirl.</p><div class="card-footer"><span class="price">$6.00</span><button>+</button></div></div></div>
+            </div>
+        </div>
+    </section>
+    
+<section id="how-it-works" class="steps-section">
+    <div class="container">
+        <div class="section-intro">
+            <span class="sub-badge">Process</span>
+            <h2>Easy as 1-2-3</h2>
+            <p>Your favorite meals, delivered in just a few clicks.</p>
+        </div>
+
+        <div class="steps-wrapper">
+            <div class="step-card">
+                <div class="step-icon-box">
+                    <span class="step-number">01</span>
+                    <div class="icon">🍔</div>
+                </div>
+                <h3>Choose Your Meal</h3>
+                <p>Select from our wide variety of premium burgers, pizzas, and desserts.</p>
+            </div>
+
+            <div class="step-arrow"></div>
+
+            <div class="step-card">
+                <div class="step-icon-box">
+                    <span class="step-number">02</span>
+                    <div class="icon">🚴</div>
+                </div>
+                <h3>Fast Delivery</h3>
+                <p>Our professional riders ensure your food arrives hot within 30 minutes.</p>
+            </div>
+
+            <div class="step-arrow"></div>
+
+            <div class="step-card">
+                <div class="step-icon-box">
+                    <span class="step-number">03</span>
+                    <div class="icon">😋</div>
+                </div>
+                <h3>Enjoy Your Food</h3>
+                <p>Sit back, relax, and savor the finest flavors delivered to your door.</p>
+            </div>
+        </div>
+    </div>
+</section>
+<section id="chefs" class="chefs-section">
+    <div class="container">
+        <div class="section-intro">
+            <span class="sub-badge">Masters of Flavor</span>
+            <h2>Meet Our Executive Chefs</h2>
+            <p>The culinary geniuses behind our world-class menu.</p>
+        </div>
+
+        <div class="chefs-grid">
+            <div class="chef-card">
+                <div class="chef-img">
+                    <img src=" alt="Sanjeev Kapoor">
+                    <div class="chef-overlay">
+                        <div class="social-links">
+                            <a href="#">FB</a><a href="#">TW</a><a href="#">IG</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="chef-info">
+                    <h3>Sanjeev Kapoor</h3>
+                    <span>Master Chef & Strategist</span>
+                    <p>India's most celebrated face of cuisine and Padma Shri awardee.</p>
+                </div>
+            </div>
+
+            <div class="chef-card">
+                <div class="chef-img">
+                    <img src="#" alt="Harpal Singh Sokhi">
+                    <div class="chef-overlay">
+                        <div class="social-links"><a href="#">IG</a></div>
+                    </div>
+                </div>
+                <div class="chef-info">
+                    <h3>Harpal Singh Sokhi</h3>
+                    <span>Fusion Specialist</span>
+                    <p>The "Energy Chef" known for his 'Namak Shamak' magic.</p>
+                </div>
+            </div>
+
+            <div class="chef-card">
+                <div class="chef-img"><img src="https://via.placeholder.com/300x400" alt="Vikas Khanna"></div>
+                <div class="chef-info">
+                    <h3>Vikas Khanna</h3>
+                    <span>Michelin Star Chef</span>
+                    <p>Bringing modern Indian soul food to the global stage.</p>
+                </div>
+            </div>
+
+            <div class="chef-card">
+                <div class="chef-img"><img src="https://via.placeholder.com/300x400" alt="Ranveer Brar"></div>
+                <div class="chef-info">
+                    <h3>Ranveer Brar</h3>
+                    <span>Culinary Storyteller</span>
+                    <p>Expert in traditional techniques and lost recipes.</p>
+                </div>
+            </div>
+
+            <div class="chef-card">
+                <div class="chef-img"><img src="https://via.placeholder.com/300x400" alt="Kunal Kapur"></div>
+                <div class="chef-info">
+                    <h3>Kunal Kapur</h3>
+                    <span>Kitchen Consultant</span>
+                    <p>A master of balanced flavors and seasonal ingredients.</p>
+                </div>
+            </div>
+
+            <div class="chef-card">
+                <div class="chef-img"><img src="https://via.placeholder.com/300x400" alt="Garima Arora"></div>
+                <div class="chef-info">
+                    <h3>Garima Arora</h3>
+                    <span>Innovative Cuisine</span>
+                    <p>The first Indian woman to win a Michelin star.</p>
+                </div>
+            </div>
+
+            <div class="chef-card">
+                <div class="chef-img"><img src="https://via.placeholder.com/300x400" alt="Manish Mehrotra"></div>
+                <div class="chef-info">
+                    <h3>Manish Mehrotra</h3>
+                    <span>Corporate Chef</span>
+                    <p>Pioneer of modern Indian food and inventive plating.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section id="track-order" class="track-section">
+    <div class="container">
+        <div class="track-card">
+            <div class="track-header">
+                <h2>Track Your Order</h2>
+                <p>Order ID: <span>#BF-99284</span></p>
+            </div>
+
+            <div class="track-progress">
+                <div class="progress-line">
+                    <div class="progress-fill" style="width: 66%;"></div> </div>
+                
+                <div class="step completed">
+                    <div class="dot">✔</div>
+                    <p>Order Placed</p>
+                    <span>12:30 PM</span>
+                </div>
+                <div class="step completed">
+                    <div class="dot">✔</div>
+                    <p>Preparing</p>
+                    <span>12:45 PM</span>
+                </div>
+                <div class="step active">
+                    <div class="dot">3</div>
+                    <p>On the Way</p>
+                    <span>Estimate: 10 mins</span>
+                </div>
+                <div class="step">
+                    <div class="dot">4</div>
+                    <p>Delivered</p>
+                    <span>Pending</span>
+                </div>
+            </div>
+
+            <div class="delivery-info">
+                <div class="rider-profile">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Rider">
+                    <div class="rider-details">
+                        <h4>Rajesh Kumar</h4>
+                        <p>Your Delivery Partner</p>
+                    </div>
+                </div>
+                <button class="btn-call">📞 Call Rider</button>
+            </div>
+        </div>
+    </div>
+</section>
+<section id="contact" class="contact-section">
+    <div class="container">
+        <div class="contact-wrapper">
+            
+            <div class="contact-info">
+                <span class="sub-badge">Get in Touch</span>
+                <h2>We'd love to hear <br>from <span>you.</span></h2>
+                <p>Have a question about our menu, catering, or an existing order? Drop us a message.</p>
+                
+                <div class="info-blocks">
+                    <div class="info-item">
+                        <div class="icon-circle">📍</div>
+                        <address>123 Foodie Street, Gourmet Enclave, <br>Jaipur, Rajasthan</address>
+                    </div>
+                    <div class="info-item">
+                        <div class="icon-circle">📞</div>
+                        <p>+91 98765 43210</p>
+                    </div>
+                    <div class="info-item">
+                        <div class="icon-circle">📧</div>
+                        <p>hello@bistroflow.com</p>
+                    </div>
+                </div>
+
+                <div class="social-links">
+                    <a href="#" class="social-icon">Instagram</a>
+                    <a href="#" class="social-icon">Facebook</a>
+                    <a href="#" class="social-icon">Twitter</a>
+                </div>
+            </div>
+
+            <div class="contact-form-card">
+                <form id="contactForm">
+                    <div class="input-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" placeholder="John Doe" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="john@example.com" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="subject">Subject</label>
+                        <select id="subject">
+                            <option>General Inquiry</option>
+                            <option>Order Issue</option>
+                            <option>Catering Request</option>
+                            <option>Feedback</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" rows="5" placeholder="How can we help?"></textarea>
+                    </div>
+                    <button type="submit" class="btn-send">Send Message 🚀</button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</section>
+<section id="privacy-policy" class="policy-section">
+    <div class="container">
+        <div class="policy-card">
+            <header class="policy-header">
+                <div class="policy-icon">🛡️</div>
+                <h1>Privacy <span>Policy</span></h1>
+                <p>Last Updated: April 2026</p>
+            </header>
+
+            <div class="policy-body">
+                <div class="policy-item">
+                    <h3>1. Information We Collect</h3>
+                    <p>We collect information you provide directly to us, such as when you create an account, place an order, or contact customer support. This includes:</p>
+                    <ul>
+                        <li><strong>Personal Details:</strong> Name, email address, and phone number.</li>
+                        <li><strong>Delivery Info:</strong> Physical address and delivery instructions.</li>
+                        <li><strong>Payment Info:</strong> Transaction details (we do not store full card numbers).</li>
+                    </ul>
+                </div>
+
+                <div class="policy-item">
+                    <h3>2. How We Use Your Data</h3>
+                    <p>Your data helps us provide a better experience. We use it to:</p>
+                    <ul>
+                        <li>Process and deliver your delicious meals.</li>
+                        <li>Send order updates via SMS or Email.</li>
+                        <li>Improve our menu based on your favorites.</li>
+                    </ul>
+                </div>
+
+                <div class="policy-item">
+                    <h3>3. Data Security</h3>
+                    <p>We use industry-standard encryption (SSL) to protect your data during transit. Your payment information is handled by secure, PCI-compliant payment gateways.</p>
+                </div>
+
+                <div class="policy-item">
+                    <h3>4. Third-Party Sharing</h3>
+                    <p>We do not sell your personal data. We only share information with delivery partners (like our riders) to ensure your food reaches you.</p>
+                </div>
+            </div>
+
+            <footer class="policy-footer">
+                <p>Have questions about your data? <a href="#contact">Contact our Privacy Team</a></p>
+            </div>
+        </div>
+    </div>
+</section>
+<section id="terms-of-service" class="terms-section">
+    <div class="container">
+        <div class="terms-card">
+            <header class="terms-header">
+                <div class="terms-icon">📜</div>
+                <h1>Terms of <span>Service</span></h1>
+                <p>Please read these terms carefully before using our platform.</p>
+            </header>
+
+            <div class="terms-body">
+                <div class="terms-item">
+                    <h3>1. Acceptance of Terms</h3>
+                    <p>By accessing or using the BistroFlow website and delivery services, you agree to be bound by these Terms of Service. If you do not agree, please do not use our platform.</p>
+                </div>
+
+                <div class="terms-item">
+                    <h3>2. Account Responsibility</h3>
+                    <p>When you create an account with us, you must provide accurate information. You are responsible for:</p>
+                    <ul>
+                        <li>Maintaining the confidentiality of your password.</li>
+                        <li>All activities that occur under your account.</li>
+                        <li>Notifying us immediately of any security breaches.</li>
+                    </ul>
+                </div>
+
+                <div class="terms-item">
+                    <h3>3. Ordering & Payments</h3>
+                    <p>All orders are subject to availability. We reserve the right to refuse any order. Payments must be made via our integrated secure gateways. Prices are subject to change based on restaurant updates and delivery fees.</p>
+                </div>
+
+                <div class="terms-item">
+                    <h3>4. Delivery & Cancellations</h3>
+                    <p>We aim for 30-minute delivery, but external factors (weather, traffic) may cause delays. Cancellations are only permitted within <strong>120 seconds</strong> of order placement.</p>
+                </div>
+
+                <div class="terms-item">
+                    <h3>5. Limitation of Liability</h3>
+                    <p>BistroFlow is a platform connecting users with culinary masters. We are not liable for any indirect, incidental, or consequential damages arising from your use of the service or food quality from third-party chefs.</p>
+                </div>
+            </div>
+
+            <footer class="terms-footer">
+                <p>Questions? Reach out to our <a href="#contact">Legal Support Team</a></p>
+                <button class="btn-download">Download PDF Version</button>
+            </div>
+        </div>
+    </div>
+</section>
+<section id="help-center" class="help-section">
+    <div class="container">
+        
+        <div class="help-hero">
+            <h1>How can we <span>help you?</span></h1>
+            <div class="help-search">
+                <input type="text" placeholder="Search for articles, orders, or policies...">
+                <button>Search</button>
+            </div>
+        </div>
+
+        <div class="help-content-grid">
+            <aside class="help-sidebar">
+                <h3>Categories</h3>
+                <ul>
+                    <li><a href="#" class="active">General Inquiry</a></li>
+                    <li><a href="#">Order Tracking</a></li>
+                    <li><a href="#">Payments & Refunds</a></li>
+                    <li><a href="#">Account Settings</a></li>
+                    <li><a href="#">Catering Services</a></li>
+                </ul>
+            </aside>
+
+            <div class="faq-container">
+                <h2>Frequently Asked Questions</h2>
+                
+                <div class="faq-item">
+                    <details>
+                        <summary>How long does delivery usually take?</summary>
+                        <p>Most orders are delivered within 30-45 minutes depending on your distance from the restaurant and traffic conditions.</p>
+                    </details>
+                </div>
+
+                <div class="faq-item">
+                    <details>
+                        <summary>Can I cancel my order after placing it?</summary>
+                        <p>Orders can be cancelled within 2 minutes of placement. After that, the kitchen starts preparing your food and cancellation may not be possible.</p>
+                    </details>
+                </div>
+
+                <div class="faq-item">
+                    <details>
+                        <summary>What payment methods do you accept?</summary>
+                        <p>We accept all major Credit/Debit cards, UPI (Google Pay, PhonePe), and Cash on Delivery (COD).</p>
+                    </details>
+                </div>
+
+                <div class="faq-item">
+                    <details>
+                        <summary>How do I apply a promo code?</summary>
+                        <p>You can enter your promo code at the checkout page under the "Offers & Benefits" section before finalizing your payment.</p>
+                    </details>
+                </div>
+            </div>
+        </div>
+
+        <div class="support-footer">
+            <p>Still have questions? We’re here 24/7.</p>
+            <a href="#contact" class="btn-outline">Chat with Support</a>
+        </div>
+
+    </div>
+</section>
+<footer class="main-footer">
+    <div class="container footer-grid">
+        
+        <div class="footer-col">
+            <a href="#" class="logo">Bistro<span>Flow</span></a>
+            <p class="footer-desc">
+                Bringing the city's finest flavors straight to your doorstep. Fresh ingredients, world-class chefs, and lightning-fast delivery.
+            </p>
+            <div class="footer-socials">
+                <a href="#">Insta</a>
+                <a href="#">FB</a>
+                <a href="#">X</a>
+            </div>
+        </div>
+
+        <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#menu">Our Menu</a></li>
+                <li><a href="#how-it-works">How it Works</a></li>
+                <li><a href="#track-order">Track Order</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>Support</h4>
+            <ul>
+                <li><a href="#help-center">Help Center</a></li>
+                <li><a href="#privacy-policy">Privacy Policy</a></li>
+                <li><a href="#terms-of-service">Terms of Service</a></li>
+                <li><a href="#contact">Contact Us</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>Stay Updated</h4>
+            <p>Subscribe to get special offers and menu updates.</p>
+            <form class="footer-subscribe">
+                <input type="email" placeholder="Email Address" required>
+                <button type="submit">Join</button>
+            </form>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>&copy; 2026 BistroFlow. Designed with ❤️ by <strong>Jatin Dhilliwal</strong></p>
+    </div>
+</footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
